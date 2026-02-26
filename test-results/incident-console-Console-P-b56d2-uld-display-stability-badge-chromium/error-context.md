@@ -1,0 +1,239 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - img [ref=e4]: dashboard
+    - generic [ref=e5]: Incident Console
+  - main [ref=e6]:
+    - generic [ref=e7]:
+      - generic [ref=e8]:
+        - radiogroup "User role" [ref=e10] [cursor=pointer]:
+          - radio "Admin" [checked] [ref=e11]
+          - radio "Analyst" [ref=e12]
+        - generic [ref=e15]:
+          - generic [ref=e16]: warning
+          - text: Degraded
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - generic [ref=e20]:
+            - generic [ref=e21]:
+              - generic [ref=e22]: Status
+              - generic [ref=e23]:
+                - generic [ref=e24]:
+                  - img [ref=e25]: error_outline
+                  - generic [ref=e26]:
+                    - generic [ref=e27]: "7"
+                    - generic [ref=e28]: Open
+                - generic [ref=e29]:
+                  - img [ref=e30]: manage_search
+                  - generic [ref=e31]:
+                    - generic [ref=e32]: "7"
+                    - generic [ref=e33]: Investigating
+                - generic [ref=e34]:
+                  - img [ref=e35]: check_circle_outline
+                  - generic [ref=e36]:
+                    - generic [ref=e37]: "6"
+                    - generic [ref=e38]: Closed
+            - generic [ref=e39]:
+              - generic [ref=e40]: Severity
+              - generic [ref=e41]:
+                - generic [ref=e42]:
+                  - img [ref=e43]: info_outline
+                  - generic [ref=e44]:
+                    - generic [ref=e45]: "7"
+                    - generic [ref=e46]: Low
+                - generic [ref=e47]:
+                  - img [ref=e48]: warning_amber
+                  - generic [ref=e49]:
+                    - generic [ref=e50]: "7"
+                    - generic [ref=e51]: Medium
+                - generic [ref=e52]:
+                  - img [ref=e53]: warning
+                  - generic [ref=e54]:
+                    - generic [ref=e55]: "6"
+                    - generic [ref=e56]: High
+          - generic [ref=e58]:
+            - generic [ref=e61]:
+              - generic [ref=e62]: Search incidents
+              - textbox "Search incidents" [ref=e64]:
+                - /placeholder: Type to search...
+              - img [ref=e66]: search
+            - generic [ref=e69] [cursor=pointer]:
+              - generic [ref=e70]: Severity
+              - combobox "Severity" [ref=e72]:
+                - img [ref=e78]
+            - generic [ref=e82] [cursor=pointer]:
+              - generic [ref=e83]: Status
+              - combobox "Status" [ref=e85]:
+                - img [ref=e91]
+            - button "Created Newest" [ref=e93]:
+              - img [ref=e94]: arrow_downward
+              - generic [ref=e95]: Created Newest
+            - button "Refresh" [ref=e98]:
+              - img [ref=e99]: refresh
+              - generic [ref=e100]: Refresh
+            - generic [ref=e104]:
+              - switch "Pause Auto-refresh" [ref=e105] [cursor=pointer]:
+                - generic [ref=e110]:
+                  - img [ref=e111]
+                  - img [ref=e113]
+              - generic [ref=e115] [cursor=pointer]: Pause Auto-refresh
+          - table [ref=e118]:
+            - rowgroup [ref=e119]:
+              - row "Severity ID Title Status Created" [ref=e120]:
+                - columnheader "Severity" [ref=e121]
+                - columnheader "ID" [ref=e122]
+                - columnheader "Title" [ref=e123]
+                - columnheader "Status" [ref=e124]
+                - columnheader "Created" [ref=e125]
+            - rowgroup [ref=e126]:
+              - row "Low INC-004 Payment gateway integration failure Open Feb 26, 2026, 4:33:11 AM" [ref=e127] [cursor=pointer]:
+                - cell "Low" [ref=e128]:
+                  - generic [ref=e129]: Low
+                - cell "INC-004" [ref=e130]
+                - cell "Payment gateway integration failure" [ref=e131]
+                - cell "Open" [ref=e132]
+                - cell "Feb 26, 2026, 4:33:11 AM" [ref=e133]
+              - row "High INC-003 SSL certificate expiring soon Closed Feb 26, 2026, 3:34:12 AM" [ref=e134] [cursor=pointer]:
+                - cell "High" [ref=e135]:
+                  - generic [ref=e136]: High
+                - cell "INC-003" [ref=e137]
+                - cell "SSL certificate expiring soon" [ref=e138]
+                - cell "Closed" [ref=e139]
+                - cell "Feb 26, 2026, 3:34:12 AM" [ref=e140]
+              - row "Medium INC-008 API rate limit exceeded Investigating Feb 26, 2026, 3:17:59 AM" [ref=e141] [cursor=pointer]:
+                - cell "Medium" [ref=e142]:
+                  - generic [ref=e143]: Medium
+                - cell "INC-008" [ref=e144]
+                - cell "API rate limit exceeded" [ref=e145]
+                - cell "Investigating" [ref=e146]
+                - cell "Feb 26, 2026, 3:17:59 AM" [ref=e147]
+              - row "Low INC-001 Database connection timeout Open Feb 26, 2026, 3:15:46 AM" [ref=e148] [cursor=pointer]:
+                - cell "Low" [ref=e149]:
+                  - generic [ref=e150]: Low
+                - cell "INC-001" [ref=e151]
+                - cell "Database connection timeout" [ref=e152]
+                - cell "Open" [ref=e153]
+                - cell "Feb 26, 2026, 3:15:46 AM" [ref=e154]
+              - row "High INC-006 DNS resolution intermittent failure Closed Feb 26, 2026, 1:37:49 AM" [ref=e155] [cursor=pointer]:
+                - cell "High" [ref=e156]:
+                  - generic [ref=e157]: High
+                - cell "INC-006" [ref=e158]
+                - cell "DNS resolution intermittent failure" [ref=e159]
+                - cell "Closed" [ref=e160]
+                - cell "Feb 26, 2026, 1:37:49 AM" [ref=e161]
+              - row "Medium INC-002 High CPU usage on web server Investigating Feb 26, 2026, 12:21:18 AM" [ref=e162] [cursor=pointer]:
+                - cell "Medium" [ref=e163]:
+                  - generic [ref=e164]: Medium
+                - cell "INC-002" [ref=e165]
+                - cell "High CPU usage on web server" [ref=e166]
+                - cell "Investigating" [ref=e167]
+                - cell "Feb 26, 2026, 12:21:18 AM" [ref=e168]
+              - row "Low INC-007 Disk space critically low on prod-db-01 Open Feb 25, 2026, 11:56:51 PM" [ref=e169] [cursor=pointer]:
+                - cell "Low" [ref=e170]:
+                  - generic [ref=e171]: Low
+                - cell "INC-007" [ref=e172]
+                - cell "Disk space critically low on prod-db-01" [ref=e173]
+                - cell "Open" [ref=e174]
+                - cell "Feb 25, 2026, 11:56:51 PM" [ref=e175]
+              - row "Medium INC-014 Third-party CDN outage affecting assets Investigating Feb 25, 2026, 10:58:26 PM" [ref=e176] [cursor=pointer]:
+                - cell "Medium" [ref=e177]:
+                  - generic [ref=e178]: Medium
+                - cell "INC-014" [ref=e179]
+                - cell "Third-party CDN outage affecting assets" [ref=e180]
+                - cell "Investigating" [ref=e181]
+                - cell "Feb 25, 2026, 10:58:26 PM" [ref=e182]
+              - row "Medium INC-011 Email delivery service degraded Investigating Feb 25, 2026, 8:25:52 PM" [ref=e183] [cursor=pointer]:
+                - cell "Medium" [ref=e184]:
+                  - generic [ref=e185]: Medium
+                - cell "INC-011" [ref=e186]
+                - cell "Email delivery service degraded" [ref=e187]
+                - cell "Investigating" [ref=e188]
+                - cell "Feb 25, 2026, 8:25:52 PM" [ref=e189]
+              - row "Medium INC-017 Network latency between microservices Investigating Feb 25, 2026, 5:08:12 PM" [ref=e190] [cursor=pointer]:
+                - cell "Medium" [ref=e191]:
+                  - generic [ref=e192]: Medium
+                - cell "INC-017" [ref=e193]
+                - cell "Network latency between microservices" [ref=e194]
+                - cell "Investigating" [ref=e195]
+                - cell "Feb 25, 2026, 5:08:12 PM" [ref=e196]
+              - row "Medium INC-005 Memory leak in background worker Investigating Feb 25, 2026, 4:04:08 PM" [ref=e197] [cursor=pointer]:
+                - cell "Medium" [ref=e198]:
+                  - generic [ref=e199]: Medium
+                - cell "INC-005" [ref=e200]
+                - cell "Memory leak in background worker" [ref=e201]
+                - cell "Investigating" [ref=e202]
+                - cell "Feb 25, 2026, 4:04:08 PM" [ref=e203]
+              - row "Low INC-016 Scheduled job missed execution window Open Feb 25, 2026, 2:19:12 PM" [ref=e204] [cursor=pointer]:
+                - cell "Low" [ref=e205]:
+                  - generic [ref=e206]: Low
+                - cell "INC-016" [ref=e207]
+                - cell "Scheduled job missed execution window" [ref=e208]
+                - cell "Open" [ref=e209]
+                - cell "Feb 25, 2026, 2:19:12 PM" [ref=e210]
+              - row "High INC-015 Login page 500 errors spike Closed Feb 25, 2026, 1:40:42 PM" [ref=e211] [cursor=pointer]:
+                - cell "High" [ref=e212]:
+                  - generic [ref=e213]: High
+                - cell "INC-015" [ref=e214]
+                - cell "Login page 500 errors spike" [ref=e215]
+                - cell "Closed" [ref=e216]
+                - cell "Feb 25, 2026, 1:40:42 PM" [ref=e217]
+              - row "Low INC-013 Deployment pipeline stuck Open Feb 25, 2026, 8:22:51 AM" [ref=e218] [cursor=pointer]:
+                - cell "Low" [ref=e219]:
+                  - generic [ref=e220]: Low
+                - cell "INC-013" [ref=e221]
+                - cell "Deployment pipeline stuck" [ref=e222]
+                - cell "Open" [ref=e223]
+                - cell "Feb 25, 2026, 8:22:51 AM" [ref=e224]
+              - row "Medium INC-020 Audit log storage reaching capacity Investigating Feb 25, 2026, 8:15:36 AM" [ref=e225] [cursor=pointer]:
+                - cell "Medium" [ref=e226]:
+                  - generic [ref=e227]: Medium
+                - cell "INC-020" [ref=e228]
+                - cell "Audit log storage reaching capacity" [ref=e229]
+                - cell "Investigating" [ref=e230]
+                - cell "Feb 25, 2026, 8:15:36 AM" [ref=e231]
+              - row "Low INC-010 Load balancer health check failing Open Feb 25, 2026, 7:25:43 AM" [ref=e232] [cursor=pointer]:
+                - cell "Low" [ref=e233]:
+                  - generic [ref=e234]: Low
+                - cell "INC-010" [ref=e235]
+                - cell "Load balancer health check failing" [ref=e236]
+                - cell "Open" [ref=e237]
+                - cell "Feb 25, 2026, 7:25:43 AM" [ref=e238]
+              - row "High INC-012 Cache invalidation race condition Closed Feb 25, 2026, 6:47:59 AM" [ref=e239] [cursor=pointer]:
+                - cell "High" [ref=e240]:
+                  - generic [ref=e241]: High
+                - cell "INC-012" [ref=e242]
+                - cell "Cache invalidation race condition" [ref=e243]
+                - cell "Closed" [ref=e244]
+                - cell "Feb 25, 2026, 6:47:59 AM" [ref=e245]
+              - row "High INC-009 Unauthorized access attempt detected Closed Feb 25, 2026, 6:17:43 AM" [ref=e246] [cursor=pointer]:
+                - cell "High" [ref=e247]:
+                  - generic [ref=e248]: High
+                - cell "INC-009" [ref=e249]
+                - cell "Unauthorized access attempt detected" [ref=e250]
+                - cell "Closed" [ref=e251]
+                - cell "Feb 25, 2026, 6:17:43 AM" [ref=e252]
+              - row "High INC-018 Data replication lag exceeding threshold Closed Feb 25, 2026, 5:24:26 AM" [ref=e253] [cursor=pointer]:
+                - cell "High" [ref=e254]:
+                  - generic [ref=e255]: High
+                - cell "INC-018" [ref=e256]
+                - cell "Data replication lag exceeding threshold" [ref=e257]
+                - cell "Closed" [ref=e258]
+                - cell "Feb 25, 2026, 5:24:26 AM" [ref=e259]
+              - row "Low INC-019 Firewall rule misconfiguration Open Feb 25, 2026, 2:00:38 AM" [ref=e260] [cursor=pointer]:
+                - cell "Low" [ref=e261]:
+                  - generic [ref=e262]: Low
+                - cell "INC-019" [ref=e263]
+                - cell "Firewall rule misconfiguration" [ref=e264]
+                - cell "Open" [ref=e265]
+                - cell "Feb 25, 2026, 2:00:38 AM" [ref=e266]
+        - generic [ref=e268]:
+          - generic [ref=e269]:
+            - generic [ref=e270]: Session Activity Log
+            - button "−" [ref=e271] [cursor=pointer]
+          - generic [ref=e272]:
+            - generic [ref=e273]: "13:31:38[Data]Fetch REQ-001 started — trigger: INIT"
+            - generic [ref=e274]: 13:31:39[Data]Fetch REQ-001 OK — 20 items, 1121ms
+            - generic [ref=e275]: "13:31:39[Derived]open: 7, high: 6"
+```

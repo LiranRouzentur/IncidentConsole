@@ -1,0 +1,28 @@
+.stability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 500;
+
+  &.stability-green {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  &.stability-yellow {
+    background-color: #fff8e1;
+    color: #f57f17;
+  }
+
+  &.stability-red {
+    background-color: #ffebee;
+    color: #c62828;
+  }
+}
+
+.stability-icon {
+  font-size: 18px;
+}

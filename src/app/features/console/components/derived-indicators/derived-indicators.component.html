@@ -1,0 +1,35 @@
+<div class="indicators">
+  <div class="indicator-group">
+    <span class="group-label">Status</span>
+    <div class="group-items">
+      @for (status of visibleStatuses; track status) {
+        <div class="indicator">
+          <mat-icon class="indicator-icon" [style.color]="statusConfig[status].color">
+            {{ statusConfig[status].icon }}
+          </mat-icon>
+          <div class="indicator-content">
+            <span class="indicator-value">{{ counts.byStatus[status] }}</span>
+            <span class="indicator-label">{{ statusConfig[status].label }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="indicator-group">
+    <span class="group-label">Severity</span>
+    <div class="group-items">
+      @for (severity of severities; track severity) {
+        <div class="indicator">
+          <mat-icon class="indicator-icon" [style.color]="severityConfig[severity].color">
+            {{ severityConfig[severity].icon }}
+          </mat-icon>
+          <div class="indicator-content">
+            <span class="indicator-value">{{ counts.bySeverity[severity] }}</span>
+            <span class="indicator-label">{{ severityConfig[severity].label }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+@if (vm$ | async; as vm) {
+  <div class="toolbar-area">
+    <app-role-toggle></app-role-toggle>
+    <span class="toolbar-divider"></span>
+    <app-stability-badge [stability]="vm.stability"></app-stability-badge>
+  </div>
+}
+
+<div class="console-grid">
+  <div class="console-main">
+    @if (vm$ | async; as vm) {
+      <app-derived-indicators
+        [counts]="vm.counts"
+        [visibleStatuses]="vm.visibleStatuses">
+      </app-derived-indicators>
+
+      <hr class="section-divider">
+
+      <app-incident-filters
+        [visibleStatuses]="vm.visibleStatuses"
+        [searchTerm]="vm.searchTerm"
+        [severityFilter]="vm.severityFilter"
+        [statusFilter]="vm.statusFilter"
+        [sortDirection]="vm.sortDirection"
+        [autoRefreshPaused]="vm.autoRefreshPaused"
+        [loading]="vm.loading"
+        (searchChange)="onSearchChange($event)"
+        (severityChange)="onSeverityChange($event)"
+        (statusChange)="onStatusChange($event)"
+        (sortChange)="onSortChange($event)"
+        (refreshClick)="onRefresh()"
+        (toggleAutoRefresh)="onToggleAutoRefresh()">
+      </app-incident-filters>
+
+      <app-incident-list
+        [incidents]="vm.incidents"
+        [loading]="vm.loading"
+        (incidentClick)="onIncidentClick($event)">
+      </app-incident-list>
+    }
+  </div>
+
+  <app-activity-log-panel class="console-sidebar" [logs]="(logs$ | async) ?? []"></app-activity-log-panel>
+</div>
+

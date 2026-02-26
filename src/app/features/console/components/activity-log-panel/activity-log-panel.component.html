@@ -1,0 +1,28 @@
+@if (collapsed) {
+  <button class="log-toggle-btn" (click)="toggle()" title="Open Activity Log">
+    <span class="toggle-icon">&#9776;</span>
+    <span class="toggle-label">Log</span>
+    @if (logs.length > 0) {
+      <span class="toggle-badge">{{ logs.length }}</span>
+    }
+  </button>
+} @else {
+  <div class="log-panel">
+    <div class="log-header">
+      <span>Session Activity Log</span>
+      <button class="collapse-btn" (click)="toggle()" title="Minimize">&#x2212;</button>
+    </div>
+    <div class="log-body" #scrollContainer>
+      @for (log of logs; track $index) {
+        <div class="log-entry" [class]="'level-' + log.level">
+          <span class="log-time">{{ formatTime(log.timestamp) }}</span>
+          <span class="log-tag">[{{ log.tag }}]</span>
+          <span class="log-message">{{ log.message }}</span>
+        </div>
+      }
+      @if (logs.length === 0) {
+        <div class="log-empty">Waiting for events...</div>
+      }
+    </div>
+  </div>
+}

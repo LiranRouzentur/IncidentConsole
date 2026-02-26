@@ -1,0 +1,54 @@
+@if (vm$ | async; as vm) {
+  <div class="detail-container">
+    <a mat-button routerLink="/console" class="back-link">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Console
+    </a>
+
+    @if (vm.loading) {
+      <div class="loading-container">
+        <mat-spinner diameter="48"></mat-spinner>
+        <p>Loading incident...</p>
+      </div>
+    }
+
+    @if (vm.error) {
+      <mat-card class="error-card">
+        <mat-card-content>
+          <div class="error-state">
+            <mat-icon class="error-icon">error_outline</mat-icon>
+            <p>{{ vm.error }}</p>
+            <a mat-flat-button color="primary" routerLink="/console">Return to Console</a>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+
+    @if (vm.incident; as incident) {
+      <mat-card class="incident-card">
+        <mat-card-header>
+          <mat-card-title>{{ incident.title }}</mat-card-title>
+          <mat-card-subtitle>{{ incident.id }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">Severity</span>
+              <span class="severity-badge" [ngClass]="incident.severity | severityClass">
+                {{ incident.severity | titlecase }}
+              </span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Status</span>
+              <span class="detail-value">{{ incident.status | titlecase }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Created At</span>
+              <span class="detail-value">{{ incident.createdAt | date:'full' }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+}

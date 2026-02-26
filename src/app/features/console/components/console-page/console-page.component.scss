@@ -1,0 +1,68 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.console-grid {
+  display: block;
+  flex: 1;
+  min-height: 0;
+}
+
+.console-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+:host ::ng-deep .console-sidebar {
+  // On mobile/tablet: no layout impact, fixed children handle display
+  display: block;
+}
+
+@media (min-width: 960px) {
+  .console-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .console-main {
+    padding-left: 24px;
+  }
+
+  :host ::ng-deep .console-sidebar {
+    order: -1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-right: 1px solid #e0e0e0;
+    padding-right: 24px;
+  }
+}
+
+.toolbar-area {
+  position: fixed;
+  top: 8px;
+  right: 24px;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background-color: #ccc;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 8px 0;
+}

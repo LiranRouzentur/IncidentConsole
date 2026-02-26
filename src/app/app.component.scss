@@ -1,0 +1,27 @@
+.app-toolbar {
+  gap: 8px;
+  height: 48px;
+  min-height: 48px;
+}
+
+.toolbar-title {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.app-content {
+  margin: 0 auto;
+  padding: 24px;
+  flex: 1;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 599px) {
+  .app-content {
+    padding: 12px;
+  }
+}

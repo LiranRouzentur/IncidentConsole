@@ -1,0 +1,51 @@
+<div class="filters-container">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+    <mat-label>Search incidents</mat-label>
+    <input matInput
+           [value]="searchTerm"
+           (input)="onSearchInput($event)"
+           placeholder="Type to search...">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+    <mat-label>Severity</mat-label>
+    <mat-select [value]="severityFilter" (selectionChange)="onSeverityChange($event.value)" placeholder="Select...">
+      <mat-option [value]="null">All</mat-option>
+      @for (sev of severities; track sev) {
+        <mat-option [value]="sev">{{ severityConfig[sev].label }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+    <mat-label>Status</mat-label>
+    <mat-select [value]="statusFilter" (selectionChange)="onStatusChange($event.value)" placeholder="Select...">
+      <mat-option [value]="null">All</mat-option>
+      @for (status of visibleStatuses; track status) {
+        <mat-option [value]="status">{{ statusConfig[status].label }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-stroked-button (click)="onSortToggle()" class="sort-button">
+    <mat-icon>{{ sortDirection === 'desc' ? 'arrow_downward' : 'arrow_upward' }}</mat-icon>
+    Created {{ sortDirection === 'desc' ? 'Newest' : 'Oldest' }}
+  </button>
+
+  <button mat-flat-button
+          color="primary"
+          (click)="refreshClick.emit()"
+          [disabled]="loading"
+          class="refresh-button">
+    <mat-icon>refresh</mat-icon>
+    Refresh
+  </button>
+
+  <mat-slide-toggle
+    [checked]="autoRefreshPaused"
+    (change)="toggleAutoRefresh.emit()"
+    class="auto-refresh-toggle">
+    Pause Auto-refresh
+  </mat-slide-toggle>
+</div>

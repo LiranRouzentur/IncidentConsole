@@ -1,0 +1,11 @@
+@if (role$ | async; as activeRole) {
+  <div class="role-toggle" role="radiogroup" aria-label="User role">
+    @for (role of roles; track role) {
+      <span class="role-option" [class.active]="role === activeRole"
+            (click)="setRole(role)" (keydown.enter)="setRole(role)"
+            tabindex="0" role="radio" [attr.aria-checked]="role === activeRole">
+        {{ role | titlecase }}
+      </span>
+    }
+  </div>
+}

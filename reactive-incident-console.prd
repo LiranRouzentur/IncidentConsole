@@ -1,0 +1,146 @@
+FILE: reactive-incident-console.prd
+
+# Reactive Incident Console (Angular 19 Standalone + RxJS) — PRD
+
+## 0. Goal
+Build a small Angular 19 app that demonstrates clean architecture and strong reactive data handling using RxJS Observables.
+
+## 1. Hard Constraints (must)
+- Angular 19 **Standalone** only (no NgModules).
+- Change Detection: **OnPush everywhere**.
+- Reactive data flow implemented with **RxJS Observables only**.
+- **Angular Signals must NOT be used** (no signal(), computed(), effect(), toSignal(), etc).
+- Avoid imperative subscriptions inside components whenever possible (prefer `async` pipe).
+- Avoid nested subscriptions and unnecessary API calls.
+- Avoid manual state flags where streams can derive state.
+
+## 2. Domain Models
+Incident:
+- id: string
+- title: string
+- severity: 'low' | 'medium' | 'high'
+- status: 'open' | 'investigating' | 'closed'
+- createdAt: Date
+
+User:
+- id: string
+- role: 'analyst' | 'admin'
+
+User can be mocked.
+
+## 3. Mock API Requirements
+Implement a mock service that:
+- Returns data using **Observables**
+- Simulates network delay (300–1200ms)
+- Randomly fails about 15% of requests
+- Mock data can be generated locally
+
+### 3.1 API Surface (internal, mock)
+- getIncidents(params): Observable<Incident[]>
+  - params includes: searchTerm, severity, status, sortByCreatedAt, and a “refresh trigger” concept from the UI layer
+- getIncidentById(id): Observable<Incident | null>
+
+Notes:
+- No persistence required.
+- Failures must be emitted as Observable errors (not thrown synchronously).
+
+## 4. Routes / Pages
+### 4.1 Console Page: /console
+Display a list of incidents. List updates automatically based on:
+- Search input (updates as user types)
+- Severity filter
+- Status filter
+- Sort by created date
+- Manual refresh button
+- Automatic refresh every 15 seconds
+
+#### 4.1.1 Behavior Rules (must)
+1) If the user types quickly, only the latest search results are displayed.
+2) If a request is already in progress, clicking refresh again must NOT trigger another request.
+3) If search/filter/sort changes while a request is running, the previous request must NOT affect the final displayed result.
+4) Auto-refresh must NOT interrupt a running request.
+5) Auto-refresh toggle:
+   - When enabled → auto-refresh pauses immediately.
+   - When disabled → auto-refresh resumes.
+
+Implementation intent (RxJS semantics, not UI requirements):
+- Use `switchMap` for “latest wins” when inputs change.
+- Use an “inFlight” gate so refresh clicks and interval ticks are ignored while a request is running.
+- Ensure cancellation/ignoring of stale requests (`switchMap` + shared request stream).
+- Interval ticks paused/resumed via the toggle stream (`switchMap` to `EMPTY` vs `interval`).
+
+### 4.2 Derived Indicators (on /console)
+Display:
+- Total open incidents
+- Total high severity incidents
+
+Must stay synchronized with the list and must not trigger additional API calls.
+
+### 4.3 System Stability Indicator (on /console)
+Display a badge reflecting request stability:
+- Green → last 3 requests succeeded
+- Red → 2 consecutive failures
+- Yellow → otherwise
+
+Derived from the request lifecycle:
+- Consider only completed requests (success OR failure).
+- Green: most recent 3 results are successes (and there are at least 3 results).
+- Red: most recent 2 results are failures (consecutive).
+- Yellow: all other states (including startup).
+
+### 4.4 Incident Details Page: /console/:id
+- Display the selected incident
+- Show loading and error states
+- If the incident does not exist → redirect to /console
+- Closed incidents view restriction:
+  - Closed incidents should only be viewable by users with admin role
+  - Otherwise redirect to /console
+
+## 5. UI Constraints
+- Severity must affect row appearance (color and visual indicator).
+- Templates must remain clean and free of inline severity logic.
+  - Use a pipe/directive or view-model mapping so templates bind to precomputed classes/labels.
+
+## 6. Architecture (minimal, maintainable)
+- Feature-based structure:
+  - /console (list + filters + indicators)
+  - /console/:id (details)
+- Prefer a “facade/store-like” service (RxJS-only) per feature exposing:
+  - `vm$ : Observable<ViewModel>`
+  - small input methods for intents (setSearch, setFilters, setSort, refresh, toggleAutoRefresh)
+- Components:
+  - Standalone components with `changeDetection: ChangeDetectionStrategy.OnPush`
+  - Bind via `async` pipe; no manual `subscribe()` in components except if unavoidable (and then must be justified).
+  - No API orchestration logic in components; only emit intents.
+- Derived state:
+  - Must be derived from the shared incidents list stream (`shareReplay`) to avoid extra calls.
+
+## 7. Acceptance Criteria Checklist
+Console (/console):
+- Search updates as user types; rapid typing shows only latest results.
+- Severity + Status filters work and update list.
+- Sort by createdAt works.
+- Manual refresh triggers fetch, but is ignored while in-flight.
+- Auto-refresh triggers every 15s, does not interrupt in-flight.
+- Auto-refresh toggle pauses immediately and resumes.
+- Derived indicators match list and do not cause extra API calls.
+- Stability badge reflects last-request outcomes per rules.
+
+Details (/console/:id):
+- Shows loading + error states.
+- Non-existent id redirects to /console.
+- Closed incident is only viewable by admin; otherwise redirect.
+
+## 8. Deliverables
+- Git repository
+- README explaining:
+  - Architecture decisions
+  - Reactive design choices
+  - Tradeoffs made
+
+## 9. Non-Goals (explicitly exclude)
+- No authentication flows (user is mocked).
+- No CRUD (create/edit/delete incidents).
+- No extra pages beyond /console and /console/:id.
+- No Signals usage anywhere.
+- No NgModules.

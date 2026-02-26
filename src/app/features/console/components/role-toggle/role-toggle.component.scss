@@ -1,0 +1,23 @@
+.role-toggle {
+  display: inline-flex;
+  align-items: center;
+  background-color: #f0f0f0;
+  border-radius: 16px;
+  padding: 2px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.role-option {
+  padding: 3px 12px;
+  border-radius: 14px;
+  color: #666;
+  transition: all 0.2s ease;
+
+  &.active {
+    background-color: #1976d2;
+    color: #fff;
+  }
+}

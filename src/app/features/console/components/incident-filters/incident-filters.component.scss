@@ -1,0 +1,77 @@
+.filters-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 0;
+}
+
+.search-field {
+  flex: 1 1 250px;
+  min-width: 200px;
+}
+
+.filter-field {
+  flex: 0 1 160px;
+  min-width: 140px;
+}
+
+:host ::ng-deep .search-field,
+:host ::ng-deep .filter-field {
+  .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
+    height: 40px;
+
+    .mat-mdc-form-field-infix {
+      padding-top: 8px;
+      padding-bottom: 8px;
+      min-height: unset;
+    }
+
+    .mdc-notched-outline .mdc-floating-label {
+      top: 20px;
+    }
+
+    .mdc-notched-outline .mdc-floating-label--float-above {
+      top: 14px;
+    }
+  }
+}
+
+.sort-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.refresh-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.auto-refresh-toggle {
+  margin-left: auto;
+}
+
+@media (max-width: 599px) {
+  .filters-container {
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .search-field {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .filter-field {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+  }
+
+  .auto-refresh-toggle {
+    margin-left: 0;
+  }
+}

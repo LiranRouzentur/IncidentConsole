@@ -1,0 +1,39 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #fafafa;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+:root {
+  --severity-low-bg: #e8f5e9;
+  --severity-low-text: #2e7d32;
+  --severity-medium-bg: #fff3e0;
+  --severity-medium-text: #ef6c00;
+  --severity-high-bg: #ffebee;
+  --severity-high-text: #c62828;
+}
