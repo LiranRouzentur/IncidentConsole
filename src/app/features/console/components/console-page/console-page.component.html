@@ -4,11 +4,9 @@
     <span class="toolbar-divider"></span>
     <app-stability-badge [stability]="vm.stability"></app-stability-badge>
   </div>
-}
 
-<div class="console-grid">
-  <div class="console-main">
-    @if (vm$ | async; as vm) {
+  <div class="console-grid">
+    <div class="console-main">
       <app-derived-indicators
         [counts]="vm.counts"
         [visibleStatuses]="vm.visibleStatuses">
@@ -37,9 +35,15 @@
         [loading]="vm.loading"
         (incidentClick)="onIncidentClick($event)">
       </app-incident-list>
-    }
+    </div>
+
+    <app-activity-log-panel class="console-sidebar" [logs]="(logs$ | async) ?? []"></app-activity-log-panel>
+  </div>
+} @else {
+  <div class="loading-overlay">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p>Loading console...</p>
   </div>
 
-  <app-activity-log-panel class="console-sidebar" [logs]="(logs$ | async) ?? []"></app-activity-log-panel>
-</div>
-
+  <app-activity-log-panel style="display:none" [logs]="(logs$ | async) ?? []"></app-activity-log-panel>
+}

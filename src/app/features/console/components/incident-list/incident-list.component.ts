@@ -36,5 +36,9 @@ export class IncidentListComponent {
   @Output() incidentClick = new EventEmitter<string>();
 
   /** Column keys for the Material table. */
+  /** Column keys for the Material table. */
   readonly displayedColumns = ['severity', 'id', 'title', 'status', 'createdAt'];
+
+  /** Track rows by incident ID so Angular reuses DOM nodes across data refreshes. */
+  trackByIncidentId = (_index: number, item: Incident) => item.id;
 }

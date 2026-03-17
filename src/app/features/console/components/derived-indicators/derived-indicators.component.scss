@@ -1,8 +1,35 @@
 .indicators {
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 12px;
   margin-bottom: 8px;
+}
+
+// Two-column: Severity group sticks right
+@container (min-width: 852px) {
+  .indicator-group:last-child {
+    justify-self: end;
+  }
+
+  .indicator-group:last-child .group-items {
+    justify-content: flex-end;
+  }
+
+  .indicator-group:last-child .group-label {
+    text-align: right;
+  }
+}
+
+// Single-column (stacked): center cards in both groups
+@container (max-width: 851px) {
+  .indicator-group .group-items {
+    justify-content: center;
+  }
+
+  .indicator-group .group-label {
+    text-align: center;
+  }
 }
 
 .indicator-group {
@@ -21,6 +48,7 @@
 
 .group-items {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
@@ -59,11 +87,6 @@
 }
 
 @media (max-width: 599px) {
-  .indicators {
-    flex-direction: column;
-    gap: 8px;
-  }
-
   .group-items {
     gap: 6px;
   }

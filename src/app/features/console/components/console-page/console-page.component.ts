@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Observable } from 'rxjs';
 import { Severity, SortDirection, Status } from '../../../../core/models/incident.model';
 import { LogMessage } from '../../../../core/models/log.model';
@@ -24,6 +25,7 @@ import { ActivityLogPanelComponent } from '../activity-log-panel/activity-log-pa
   standalone: true,
   imports: [
     CommonModule,
+    MatProgressSpinnerModule,
     IncidentFiltersComponent,
     IncidentListComponent,
     DerivedIndicatorsComponent,

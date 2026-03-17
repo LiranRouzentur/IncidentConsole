@@ -48,10 +48,10 @@ export class DetailFacadeService {
             const elapsed = Date.now() - startTime;
             if (!incident) {
               this.logService.log('Access', `Incident ${id} not found → redirect /console`, 'warning');
-              this.router.navigate(['/console']);
+              this.router.navigate(['/console'], { replaceUrl: true });
             } else if (incident.status === 'closed' && user.role !== 'admin') {
               this.logService.log('Access', `Closed incident ${id} restricted (${user.role}) → redirect`, 'warning');
-              this.router.navigate(['/console']);
+              this.router.navigate(['/console'], { replaceUrl: true });
             } else {
               this.logService.log('Data', `Detail ${reqId} OK — ${id} (${incident.status}), ${elapsed}ms`, 'success');
             }

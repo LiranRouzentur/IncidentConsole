@@ -179,7 +179,7 @@ export class ConsoleFacadeService implements OnDestroy {
           const elapsed = Date.now() - startTime;
           this.logService.log('Data', `Fetch ${reqId} OK — ${elapsed}ms`, 'success');
           this.requestOutcome$.next('success');
-          return { incidents, error: null };
+          return { incidents, error: null} ;
         }),
         catchError((err: Error) => {
           completed = true;
@@ -191,8 +191,9 @@ export class ConsoleFacadeService implements OnDestroy {
         finalize(() => {
           if (!completed) {
             this.logService.log('Rx', `${reqId} canceled — superseded by newer query`, 'warning');
+          } else {
+            this.inFlight$.next(false);
           }
-          this.inFlight$.next(false);
         }),
       );
     }),

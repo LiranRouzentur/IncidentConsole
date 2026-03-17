@@ -3,7 +3,7 @@
 }
 
 <div class="table-container">
-  <table mat-table [dataSource]="incidents" class="incident-table">
+  <table mat-table [dataSource]="incidents" [trackBy]="trackByIncidentId" class="incident-table">
     <ng-container matColumnDef="severity">
       <th mat-header-cell *matHeaderCellDef>Severity</th>
       <td mat-cell *matCellDef="let incident">
